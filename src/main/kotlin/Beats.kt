@@ -1,6 +1,8 @@
 //匯入2個Java程式庫
 import java.io.File
 import javax.sound.sampled.AudioSystem
+//匯入coroutines程式庫
+import kotlinx.coroutines.*
 
 fun playBeats(beats: String, file: String) {    //beats:指定節拍模式, file:指定想要播放的聲音檔案
     val parts = beats.split("x")    //每一個"x"呼要一次playSound
@@ -30,6 +32,7 @@ fun playSound(file: String) {   //播放指定的音訊檔案
 }
 
 fun main() {
-    playBeats("x-x-x-x-x-x-", "toms.aiff")  //播放鼓聲
+    //使用GlobalScope.launch在背景啟動協同程序
+    GlobalScope.launch { playBeats("x-x-x-x-x-x-", "toms.aiff") }  //播放鼓聲
     playBeats("x-----x-----", "crash_cymbal.aiff")  //播放鈸聲
 }
