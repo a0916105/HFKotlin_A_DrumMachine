@@ -32,7 +32,10 @@ fun playSound(file: String) {   //播放指定的音訊檔案
 }
 
 fun main() {
-    //使用GlobalScope.launch在背景啟動協同程序
-    GlobalScope.launch { playBeats("x-x-x-x-x-x-", "toms.aiff") }  //播放鼓聲
-    playBeats("x-----x-----", "crash_cymbal.aiff")  //播放鈸聲
+    //使用runBlocking在同一個作用域執行協同程序，可以阻擋目前的執行緒，直到傳給它的程式碼執行完畢為止
+    runBlocking {
+        //使用launch啟動協同程序，但目前因Thread.sleep的關係，所以是先播放鈸聲，再播放鼓聲
+        launch { playBeats("x-x-x-x-x-x-", "toms.aiff") }  //播放鼓聲
+        playBeats("x-----x-----", "crash_cymbal.aiff")  //播放鈸聲
+    }
 }
